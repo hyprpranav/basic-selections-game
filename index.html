@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE B Game Help Corner</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hue: 27;
+            --sat: 69%;
+            --white: hsl(0, 0%, 100%);
+            --purple-primary: rgba(132, 0, 255, 1);
+            --purple-glow: rgba(132, 0, 255, 0.2);
+            --purple-border: rgba(132, 0, 255, 0.8);
+            --border-color: #392e4e;
+            --background-dark: #060010;
+            color-scheme: light dark;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #060010;
+            color: var(--white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(132, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #8400ff 0%, #ff0080 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(132, 0, 255, 0.5);
+            /* Fallback for browsers that don't support background-clip */
+            color: #8400ff;
+        }
+
+        .feedback-btn {
+            position: relative;
+            background: rgba(132, 0, 255, 0.2);
+            border: 1px solid rgba(132, 0, 255, 0.5);
+            border-radius: 50%;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-glow 3s infinite;
+            text-decoration: none;
+            color: white;
+        }
+
+        .feedback-btn:hover {
+            background: rgba(132, 0, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(132, 0, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(132, 0, 255, 0.6), 0 0 60px rgba(132, 0, 255, 0.3); }
+        }
+
+        /* Magic Bento Grid */
+        .magic-bento {
+            display: grid;
+            gap: 1rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+        }
+
+        .bento-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            aspect-ratio: 4/3;
+            min-height: 200px;
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--background-dark);
+            font-weight: 300;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            --glow-x: 50%;
+            --glow-y: 50%;
+            --glow-intensity: 0;
+            --glow-radius: 200px;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(132, 0, 255, 0.2);
+        }
+
+        .bento-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            background: radial-gradient(
+                var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+                rgba(132, 0, 255, calc(var(--glow-intensity) * 0.8)) 0%,
+                rgba(132, 0, 255, calc(var(--glow-intensity) * 0.4)) 30%,
+                transparent 60%
+            );
+            border-radius: inherit;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: subtract;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .bento-card:hover::after {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-label {
+            font-size: 0.9rem;
+            color: rgba(132, 0, 255, 0.8);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            opacity: 0.8;
+        }
+
+        .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .card-description {
+            font-size: 1rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Particle Effects */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(132, 0, 255, 1);
+            box-shadow: 0 0 6px rgba(132, 0, 255, 0.6);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Global Spotlight */
+        .global-spotlight {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle,
+                rgba(132, 0, 255, 0.15) 0%,
+                rgba(132, 0, 255, 0.08) 15%,
+                rgba(132, 0, 255, 0.04) 25%,
+                rgba(132, 0, 255, 0.02) 40%,
+                rgba(132, 0, 255, 0.01) 65%,
+                transparent 70%
+            );
+            z-index: 200;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+
+        /* Responsive Grid */
+        @media (max-width: 599px) {
+            .magic-bento {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .magic-bento {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .magic-bento {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Footer Styles */
+        .main-footer {
+            background: linear-gradient(135deg, #0f0f23 0%, #16213e 50%, #1a1a2e 100%);
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-text {
+            background: linear-gradient(135deg, #8400ff 0%, #ff0080 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            /* Fallback for browsers that don't support background-clip */
+            color: #8400ff;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            background: rgba(132, 0, 255, 0.2);
+            border: 1px solid rgba(132, 0, 255, 0.5);
+            color: white;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(132, 0, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .magic-btn {
+            background: linear-gradient(135deg, rgba(132, 0, 255, 0.8) 0%, rgba(255, 0, 128, 0.8) 100%);
+            border: 1px solid rgba(132, 0, 255, 0.5);
+            color: white;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(132, 0, 255, 0.3);
+        }
+
+        .result-display {
+            background: linear-gradient(135deg, rgba(132, 0, 255, 0.2) 0%, rgba(255, 0, 128, 0.2) 100%);
+            border: 1px solid rgba(132, 0, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .result-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #8400ff;
+            text-shadow: 0 2px 4px rgba(132, 0, 255, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .number-range {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+
+
+        .input-field {
+            background: rgba(132, 0, 255, 0.1);
+            border: 1px solid rgba(132, 0, 255, 0.3);
+            border-radius: 10px;
+            padding: 0.75rem;
+            color: white;
+            font-size: 1rem;
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: rgba(132, 0, 255, 0.6);
+            box-shadow: 0 0 20px rgba(132, 0, 255, 0.2);
+        }
+
+        /* Lucky Spin Styles */
+        .spin-container {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .spin-wheel {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            border: 5px solid rgba(132, 0, 255, 0.5);
+            box-shadow: 0 0 40px rgba(132, 0, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .wheel-segment {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            transform-origin: center;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            left: 50%;
+            top: 50%;
+            margin-left: -80px;
+            margin-top: -80px;
+        }
+
+        .wheel-segment:nth-child(1) {
+            background: linear-gradient(135deg, #ff0080, #ff4da6);
+            transform: translateX(-50%) translateY(-50%) rotate(0deg);
+        }
+
+        .wheel-segment:nth-child(2) {
+            background: linear-gradient(135deg, #8400ff, #a64dff);
+            transform: translateX(-50%) translateY(-50%) rotate(60deg);
+        }
+
+        .wheel-segment:nth-child(3) {
+            background: linear-gradient(135deg, #00d4ff, #4de0ff);
+            transform: translateX(-50%) translateY(-50%) rotate(120deg);
+        }
+
+        .wheel-segment:nth-child(4) {
+            background: linear-gradient(135deg, #00ff88, #4dffaa);
+            transform: translateX(-50%) translateY(-50%) rotate(180deg);
+        }
+
+        .wheel-segment:nth-child(5) {
+            background: linear-gradient(135deg, #ff8800, #ffaa4d);
+            transform: translateX(-50%) translateY(-50%) rotate(240deg);
+        }
+
+        .wheel-segment:nth-child(6) {
+            background: linear-gradient(135deg, #ff0040, #ff4d73);
+            transform: translateX(-50%) translateY(-50%) rotate(300deg);
+        }
+
+        /* Text positioning adjustments for each segment */
+        .wheel-segment span {
+            display: block;
+            position: absolute;
+            width: 120px;
+            text-align: center;
+            line-height: 1.2;
+            left: 50%;
+            top: 40px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            white-space: nowrap;
+            transform: translateX(-50%);
+        }
+        
+        .wheel-segment:nth-child(1) span { transform: translateX(-50%) rotate(0deg); }
+        .wheel-segment:nth-child(2) span { transform: translateX(-50%) rotate(-60deg); }
+        .wheel-segment:nth-child(3) span { transform: translateX(-50%) rotate(-120deg); }
+        .wheel-segment:nth-child(4) span { transform: translateX(-50%) rotate(-180deg); }
+        .wheel-segment:nth-child(5) span { transform: translateX(-50%) rotate(-240deg); }
+        .wheel-segment:nth-child(6) span { transform: translateX(-50%) rotate(-300deg); }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-top: 36px solid #ff0080;
+            z-index: 15;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8400ff, #ff0080);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+            box-shadow: 0 0 25px rgba(0,0,0,0.4);
+            font-size: 1.4rem;
+        }
+
+        .spin-result-text {
+            font-size: 1.1rem;
+            color: white;
+            line-height: 1.5;
+        }
+
+        /* Game Board Styles */
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 1rem auto;
+        }
+
+        .game-cell {
+            aspect-ratio: 1;
+            background: rgba(132, 0, 255, 0.1);
+            border: 1px solid rgba(132, 0, 255, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .game-cell:hover {
+            background: rgba(132, 0, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Modal Content Styles */
+        .modal-title {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .modal-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .input-container {
+            margin: 1rem 0;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-weight: 500;
+        }
+
+        .input-label-top {
+            margin: 0.5rem 0;
+        }
+
+        .modal-button-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-status {
+            margin-bottom: 1rem;
+            text-align: center;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Spotlight Effect -->
+    <div class="global-spotlight" id="globalSpotlight"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="header-title">🎉 ECE B Game Help Corner 🎉</h1>
+            <a href="mailto:harishspranav2006@gmail.com?subject=Game Feedback" 
+               class="feedback-btn" 
+               title="Send Feedback">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Magic Bento Grid -->
+    <main class="magic-bento" id="bentoGrid">
+        <!-- Number Picker Card -->
+        <div class="bento-card" data-card="number-picker">
+            <div class="card-header">
+                <span class="card-label">Random Tools</span>
+                <div class="card-icon">🔢</div>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">Number Picker</h2>
+                <p class="card-description">Generate random numbers with customizable ranges and quick presets</p>
+            </div>
+        </div>
+
+        <!-- Truth or Dare Card -->
+        <div class="bento-card" data-card="truth-dare">
+            <div class="card-header">
+                <span class="card-label">Party Games</span>
+                <div class="card-icon">🤫</div>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">Truth or Dare</h2>
+                <p class="card-description">Classic party game with custom prompts and endless fun</p>
+            </div>
+        </div>
+
+        <!-- Tic-Tac-Toe Card -->
+        <div class="bento-card" data-card="tic-tac-toe">
+            <div class="card-header">
+                <span class="card-label">Classic Games</span>
+                <div class="card-icon">⭕</div>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">Tic-Tac-Toe</h2>
+                <p class="card-description">Strategic thinking game with modern animations and effects</p>
+            </div>
+        </div>
+
+        <!-- Lucky Spin Card -->
+        <div class="bento-card" data-card="lucky-spin">
+            <div class="card-header">
+                <span class="card-label">Chance Games</span>
+                <div class="card-icon">🎡</div>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">Lucky Spin</h2>
+                <p class="card-description">Spin the wheel of fortune and test your luck</p>
+            </div>
+        </div>
+
+        <!-- Analytics Card -->
+        <div class="bento-card" data-card="analytics">
+            <div class="card-header">
+                <span class="card-label">Statistics</span>
+                <div class="card-icon">📊</div>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">Game Analytics</h2>
+                <p class="card-description">Track your gaming statistics and performance over time</p>
+            </div>
+        </div>
+
+        <!-- Settings Card -->
+        <div class="bento-card" data-card="settings">
+            <div class="card-header">
+                <span class="card-label">Preferences</span>
+                <div class="card-icon">⚙️</div>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">Settings</h2>
+                <p class="card-description">Customize your gaming experience and preferences</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-text">⚡ Powered By AMPORA</div>
+            <div class="footer-text">🎨 Designed by Harish Pranav S</div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Number Picker Modal -->
+    <div id="numberPickerModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Random Number Picker</h2>
+            
+            <div class="result-display">
+                <div class="result-number" id="randomResult">Click Generate!</div>
+                <div class="number-range" id="numberRange">Range: 1 - 100</div>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="minValue">Min Value:</label>
+                <input type="number" id="minValue" value="1" class="input-field" title="Minimum value" placeholder="Enter minimum value">
+                
+                <label class="input-label input-label-top" for="maxValue">Max Value:</label>
+                <input type="number" id="maxValue" value="100" class="input-field" title="Maximum value" placeholder="Enter maximum value">
+            </div>
+
+            <div class="modal-controls">
+                <button class="magic-btn" onclick="generateRandomNumber()">Generate Random Number</button>
+                <button class="close-btn" onclick="closeModal('numberPickerModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Truth or Dare Modal -->
+    <div id="truthDareModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Truth or Dare</h2>
+            
+            <div class="modal-button-row">
+                <button class="magic-btn" onclick="getTruth()">Truth</button>
+                <button class="magic-btn" onclick="getDare()">Dare</button>
+            </div>
+
+            <div class="result-display">
+                <p id="todResult" class="spin-result-text">Click Truth or Dare to get started!</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal('truthDareModal')">Close</button>
+        </div>
+    </div>
+
+    <!-- Tic-Tac-Toe Modal -->
+    <div id="ticTacToeModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Tic-Tac-Toe</h2>
+            
+            <p id="gameStatus" class="game-status">Player X's turn</p>
+            
+            <div class="game-board" id="gameBoard">
+                <!-- Game cells will be generated by JavaScript -->
+            </div>
+
+            <div class="modal-controls">
+                <button class="magic-btn" onclick="resetGame()">Reset</button>
+                <button class="close-btn" onclick="closeModal('ticTacToeModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucky Spin Modal -->
+    <div id="luckySpinModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Lucky Spin</h2>
+            
+            <div class="spin-container">
+                <div class="wheel-pointer"></div>
+                <div class="spin-wheel" id="spinWheel">
+                    <div class="wheel-segment"><span>🎉 JACKPOT</span></div>
+                    <div class="wheel-segment"><span>🍀 LUCKY</span></div>
+                    <div class="wheel-segment"><span>🎁 PRIZE</span></div>
+                    <div class="wheel-segment"><span>🔄 TRY AGAIN</span></div>
+                    <div class="wheel-segment"><span>⭐ BONUS</span></div>
+                    <div class="wheel-segment"><span>🎯 BULLSEYE</span></div>
+                    <div class="wheel-center">�</div>
+                </div>
+            </div>
+
+            <div class="result-display">
+                <p id="spinResult" class="spin-result-text">Click Spin to try your luck!</p>
+            </div>
+
+            <div class="modal-controls">
+                <button class="magic-btn" onclick="spinWheel()">SPIN</button>
+                <button class="close-btn" onclick="closeModal('luckySpinModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Magic Bento Effects
+        const spotlight = document.getElementById('globalSpotlight');
+        const bentoGrid = document.getElementById('bentoGrid');
+        const cards = document.querySelectorAll('.bento-card');
+
+        // Spotlight effect
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(spotlight, {
+                left: e.clientX,
+                top: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+
+            // Check if mouse is over bento grid
+            const rect = bentoGrid.getBoundingClientRect();
+            const isOverGrid = e.clientX >= rect.left && e.clientX <= rect.right && 
+                             e.clientY >= rect.top && e.clientY <= rect.bottom;
+
+            gsap.to(spotlight, {
+                opacity: isOverGrid ? 0.8 : 0,
+                duration: 0.3,
+                ease: "power2.out"
+            });
+        });
+
+        // Card hover effects
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Particle effect simulation
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('div');
+                        particle.className = 'particle';
+                        particle.style.left = Math.random() * card.clientWidth + 'px';
+                        particle.style.top = Math.random() * card.clientHeight + 'px';
+                        card.appendChild(particle);
+
+                        gsap.fromTo(particle, 
+                            { scale: 0, opacity: 1 },
+                            { 
+                                scale: 1, 
+                                opacity: 0,
+                                x: (Math.random() - 0.5) * 100,
+                                y: (Math.random() - 0.5) * 100,
+                                duration: 1,
+                                ease: "power2.out",
+                                onComplete: () => particle.remove()
+                            }
+                        );
+                    }, i * 100);
+                }
+
+                // Tilt effect
+                gsap.to(card, {
+                    rotationY: 5,
+                    rotationX: 5,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    rotationY: 0,
+                    rotationX: 0,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+                card.style.setProperty('--glow-x', x + '%');
+                card.style.setProperty('--glow-y', y + '%');
+                card.style.setProperty('--glow-intensity', '1');
+            });
+
+            card.addEventListener('click', () => {
+                const cardType = card.dataset.card;
+                openModal(cardType);
+
+                // Click ripple effect
+                const ripple = document.createElement('div');
+                const rect = card.getBoundingClientRect();
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: 100px;
+                    height: 100px;
+                    background: radial-gradient(circle, rgba(132, 0, 255, 0.4) 0%, transparent 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 1000;
+                `;
+                card.appendChild(ripple);
+
+                gsap.fromTo(ripple,
+                    { scale: 0, opacity: 1 },
+                    { 
+                        scale: 3, 
+                        opacity: 0,
+                        duration: 0.6,
+                        ease: "power2.out",
+                        onComplete: () => ripple.remove()
+                    }
+                );
+            });
+        });
+
+        // Modal functions
+        function openModal(type) {
+            let modalId;
+            switch(type) {
+                case 'number-picker':
+                    modalId = 'numberPickerModal';
+                    break;
+                case 'truth-dare':
+                    modalId = 'truthDareModal';
+                    break;
+                case 'tic-tac-toe':
+                    modalId = 'ticTacToeModal';
+                    initTicTacToe();
+                    break;
+                case 'lucky-spin':
+                    modalId = 'luckySpinModal';
+                    break;
+                default:
+                    alert('Coming soon!');
+                    return;
+            }
+
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Random Number Picker functionality
+        function generateRandomNumber() {
+            const min = parseInt(document.getElementById('minValue').value) || 1;
+            const max = parseInt(document.getElementById('maxValue').value) || 100;
+            
+            if (min >= max) {
+                alert('Min value must be less than max value!');
+                return;
+            }
+
+            // Generate the random number
+            const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+            
+            // Display the result
+            document.getElementById('randomResult').textContent = randomNumber;
+            
+            // Update the range display
+            document.getElementById('numberRange').textContent = `Range: ${min} - ${max}`;
+        }
+
+        // Truth or Dare functionality
+        const truths = [
+            "What's the most embarrassing thing you've ever done?",
+            "What's a secret you've never told anyone?",
+            "Who is your secret crush?",
+            "What is your biggest fear?",
+            "If you could be invisible for a day, what would you do?"
+        ];
+
+        const dares = [
+            "Do your best impression of a celebrity.",
+            "Speak in a funny accent for the next 3 rounds.",
+            "Do 10 pushups.",
+            "Let the group choose a word you can't say for 10 minutes.",
+            "Sing a song chosen by the group."
+        ];
+
+        function getTruth() {
+            const randomTruth = truths[Math.floor(Math.random() * truths.length)];
+            document.getElementById('todResult').textContent = randomTruth;
+        }
+
+        function getDare() {
+            const randomDare = dares[Math.floor(Math.random() * dares.length)];
+            document.getElementById('todResult').textContent = randomDare;
+        }
+
+        // Tic-Tac-Toe functionality
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+
+        function initTicTacToe() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'game-cell';
+                cell.onclick = () => makeMove(i);
+                board.appendChild(cell);
+            }
+            
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            document.getElementById('gameStatus').textContent = "Player X's turn";
+        }
+
+        function makeMove(index) {
+            if (gameBoard[index] !== '' || !gameActive) return;
+
+            gameBoard[index] = currentPlayer;
+            document.getElementById('gameBoard').children[index].textContent = currentPlayer;
+
+            if (checkWin()) {
+                document.getElementById('gameStatus').textContent = `Player ${currentPlayer} wins!`;
+                gameActive = false;
+                return;
+            }
+
+            if (!gameBoard.includes('')) {
+                document.getElementById('gameStatus').textContent = "It's a draw!";
+                gameActive = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('gameStatus').textContent = `Player ${currentPlayer}'s turn`;
+        }
+
+        function checkWin() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+                [0, 4, 8], [2, 4, 6] // diagonals
+            ];
+
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c];
+            });
+        }
+
+        function resetGame() {
+            initTicTacToe();
+        }
+
+        // Lucky Spin functionality
+        let isSpinning = false;
+        let currentRotation = 0;
+        
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            const wheel = document.getElementById('spinWheel');
+            const resultElement = document.getElementById('spinResult');
+            const spinButton = document.querySelector('#luckySpinModal .magic-btn');
+            
+            const results = [
+                '🎉 JACKPOT - You Win Big!',
+                '🍀 LUCKY - Great Fortune!', 
+                '🎁 PRIZE - You Won Something!',
+                '🔄 TRY AGAIN - Better Luck Next Time!',
+                '⭐ BONUS - Extra Points!',
+                '🎯 BULLSEYE - Perfect Shot!'
+            ];
+            
+            isSpinning = true;
+            spinButton.disabled = true;
+            spinButton.textContent = 'Spinning...';
+            resultElement.textContent = '🎪 Good Luck! 🎪';
+            resultElement.style.color = '#ff8800';
+            
+            // Generate random spins (4-7 full rotations + random final position)
+            const spins = Math.floor(Math.random() * 4) + 4;
+            const finalAngle = Math.floor(Math.random() * 360);
+            const totalRotation = spins * 360 + finalAngle;
+            
+            currentRotation += totalRotation;
+            
+            // Animate the wheel
+            gsap.to(wheel, {
+                rotation: currentRotation,
+                duration: 4,
+                ease: "power2.out",
+                transformOrigin: "center center",
+                onComplete: () => {
+                    // Calculate which segment won (6 segments = 60 degrees each)
+                    // Pointer is at top, so we calculate from there
+                    const normalizedAngle = (360 - (currentRotation % 360) + 90) % 360;
+                    const segmentIndex = Math.floor(normalizedAngle / 60) % 6;
+                    const result = results[segmentIndex];
+                    
+                    // Show result with style
+                    resultElement.textContent = result;
+                    resultElement.style.color = '#00ff88';
+                    
+                    // Add celebration effect
+                    resultElement.style.fontSize = '1.2rem';
+                    setTimeout(() => {
+                        resultElement.style.fontSize = '1.1rem';
+                    }, 500);
+                    
+                    // Reset button after delay
+                    setTimeout(() => {
+                        isSpinning = false;
+                        spinButton.disabled = false;
+                        spinButton.textContent = 'SPIN';
+                    }, 2000);
+                }
+            });
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
