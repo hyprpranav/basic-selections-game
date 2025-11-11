@@ -472,46 +472,51 @@
     /* place 24 bulbs via --i variable rotations (we'll create 24 .rim-bulb elements) */
     .rim-bulb { left: 50%; top: 50%; transform: rotate(calc(var(--i) * 15deg)) translateY(-190px); }
 
-        /* Wheel segments (12) */
+        /* Wheel segments (12 star points) */
         .wheel-segment {
             position: absolute;
-            width: 180px;
-            height: 180px;
+            width: 140px;
+            height: 140px;
             left: 50%;
             top: 50%;
-            margin-left: -90px;
-            margin-top: -90px;
+            margin-left: -70px;
+            margin-top: -70px;
             transform-origin: 50% 50%;
-            clip-path: polygon(50% 50%, 100% 0%, 100% 100%);
+            /* Triangle/arrow pointing outward */
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-weight: 800;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            font-weight: 900;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.7);
             z-index: 6;
         }
 
-        /* 12 segment rotations and gradients */
-        .wheel-segment:nth-child(1)  { transform: rotate(0deg)   translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#ff6b6b,#ff4d88); }
-        .wheel-segment:nth-child(2)  { transform: rotate(30deg)  translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#ff9f1c,#ff7b1c); }
-        .wheel-segment:nth-child(3)  { transform: rotate(60deg)  translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#ffd54a,#ffcc00); }
-        .wheel-segment:nth-child(4)  { transform: rotate(90deg)  translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#8ce99a,#3ddc84); }
-        .wheel-segment:nth-child(5)  { transform: rotate(120deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#00d4ff,#00a3ff); }
-        .wheel-segment:nth-child(6)  { transform: rotate(150deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#9b5cff,#7a3bff); }
-        .wheel-segment:nth-child(7)  { transform: rotate(180deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#ff6b6b,#ff4d88); }
-        .wheel-segment:nth-child(8)  { transform: rotate(210deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#ff9f1c,#ff7b1c); }
-        .wheel-segment:nth-child(9)  { transform: rotate(240deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#ffd54a,#ffcc00); }
-        .wheel-segment:nth-child(10) { transform: rotate(270deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#8ce99a,#3ddc84); }
-        .wheel-segment:nth-child(11) { transform: rotate(300deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#00d4ff,#00a3ff); }
-        .wheel-segment:nth-child(12) { transform: rotate(330deg) translateY(-90px) rotate(15deg);  background: linear-gradient(135deg,#9b5cff,#7a3bff); }
+        /* 12 star-point rotations and vibrant solid colors */
+        .wheel-segment:nth-child(1)  { transform: rotate(0deg);    background: #ff1493; }     /* Hot Pink */
+        .wheel-segment:nth-child(2)  { transform: rotate(30deg);   background: #ff6b35; }    /* Orange */
+        .wheel-segment:nth-child(3)  { transform: rotate(60deg);   background: #ffd60a; }    /* Yellow */
+        .wheel-segment:nth-child(4)  { transform: rotate(90deg);   background: #00d4aa; }    /* Cyan/Turquoise */
+        .wheel-segment:nth-child(5)  { transform: rotate(120deg);  background: #0099ff; }    /* Blue */
+        .wheel-segment:nth-child(6)  { transform: rotate(150deg);  background: #7b2cbf; }    /* Purple */
+        .wheel-segment:nth-child(7)  { transform: rotate(180deg);  background: #ff1493; }    /* Hot Pink */
+        .wheel-segment:nth-child(8)  { transform: rotate(210deg);  background: #ff6b35; }    /* Orange */
+        .wheel-segment:nth-child(9)  { transform: rotate(240deg);  background: #ffd60a; }    /* Yellow */
+        .wheel-segment:nth-child(10) { transform: rotate(270deg);  background: #00d4aa; }    /* Cyan/Turquoise */
+        .wheel-segment:nth-child(11) { transform: rotate(300deg);  background: #0099ff; }    /* Blue */
+        .wheel-segment:nth-child(12) { transform: rotate(330deg);  background: #7b2cbf; }    /* Purple */
 
         .wheel-segment span {
             display: block;
-            transform: rotate(-15deg);
-            font-size: 0.9rem;
-            padding: 6px 8px;
-            text-align: center;
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            top: 32px;
+            left: 50%;
+            transform: translateX(-50%);
         }
 
         .wheel-pointer {
@@ -834,18 +839,18 @@
                     </div>
 
                     <div class="spin-wheel" id="spinWheel">
-                        <div class="wheel-segment"><span>🎉 JACKPOT</span></div>
-                        <div class="wheel-segment"><span>🍀 LUCKY</span></div>
-                        <div class="wheel-segment"><span>🎁 PRIZE</span></div>
-                        <div class="wheel-segment"><span>🔄 TRY AGAIN</span></div>
-                        <div class="wheel-segment"><span>⭐ BONUS</span></div>
-                        <div class="wheel-segment"><span>🎯 BULLSEYE</span></div>
-                        <div class="wheel-segment"><span>JACK</span></div>
-                        <div class="wheel-segment"><span>JOY</span></div>
-                        <div class="wheel-segment"><span>LISA</span></div>
-                        <div class="wheel-segment"><span>ALI</span></div>
-                        <div class="wheel-segment"><span>CHRIS</span></div>
-                        <div class="wheel-segment"><span>ANN</span></div>
+                        <div class="wheel-segment"><span>LUCKY</span></div>
+                        <div class="wheel-segment"><span>PRIZE</span></div>
+                        <div class="wheel-segment"><span>AGAIN</span></div>
+                        <div class="wheel-segment"><span>BONUS</span></div>
+                        <div class="wheel-segment"><span>BULL</span></div>
+                        <div class="wheel-segment"><span>JACKPOT</span></div>
+                        <div class="wheel-segment"><span>LUCKY</span></div>
+                        <div class="wheel-segment"><span>PRIZE</span></div>
+                        <div class="wheel-segment"><span>AGAIN</span></div>
+                        <div class="wheel-segment"><span>BONUS</span></div>
+                        <div class="wheel-segment"><span>BULL</span></div>
+                        <div class="wheel-segment"><span>JACKPOT</span></div>
                         <div class="wheel-center">SPIN</div>
                     </div>
 
@@ -1134,20 +1139,20 @@
             const spinButton = document.querySelector('#luckySpinModal .magic-btn');
             const bulbs = document.querySelectorAll('#luckySpinModal .rim-bulb');
 
-            // 12 segment results (must match the 12 .wheel-segment order)
+            // 12 segment results - matching the wheel labels
             const results = [
-                '🎉 JACKPOT - You Win Big!',
-                '🍀 LUCKY - Great Fortune!',
+                ' LUCKY - Great Fortune!',
                 '🎁 PRIZE - You Won Something!',
-                '🔄 TRY AGAIN - Better Luck Next Time!',
+                '🔄 AGAIN - Try Your Luck Again!',
                 '⭐ BONUS - Extra Points!',
                 '🎯 BULLSEYE - Perfect Shot!',
-                '🏆 JACK - Small Prize',
-                '💖 JOY - Nice!',
-                '🎀 LISA - Surprise',
-                '🎈 ALI - Congrats',
-                '🎲 CHRIS - Try Again',
-                '🌟 ANN - Bonus Item'
+                '� JACKPOT - You Win Big!',
+                '🍀 LUCKY - Great Fortune!',
+                '� PRIZE - You Won Something!',
+                '🔄 AGAIN - Try Your Luck Again!',
+                '⭐ BONUS - Extra Points!',
+                '� BULLSEYE - Perfect Shot!',
+                '� JACKPOT - You Win Big!'
             ];
 
             isSpinning = true;
